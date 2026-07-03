@@ -1,0 +1,9 @@
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vercel
+
+# Arquivos locais com credenciais do lab
+00_conexao_workbench.txt

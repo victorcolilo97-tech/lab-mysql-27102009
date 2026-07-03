@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab MySQL MediCore — 27102009</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e7ecf3;
+      --muted: #9aa8bc;
+      --accent: #3b82f6;
+      --border: #2d3a4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 2.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f1419 100%);
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+    header p { margin: 0; color: var(--muted); }
+    main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 { margin-top: 0; font-size: 1.2rem; color: #93c5fd; }
+    ul { padding-left: 1.25rem; }
+    pre {
+      background: #0b1020;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+    code { font-family: Consolas, "Courier New", monospace; }
+    figure { margin: 1rem 0 0; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1020;
+    }
+    .placeholder {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Laboratório MySQL — MediCore</h1>
+    <p>Victor Nicolau Neto · Matrícula 27102009</p>
+  </header>
+
+  <main>
+    <section id="identificacao">
+      <h2>Identificação</h2>
+      <ul>
+        <li><strong>Nome:</strong> Victor Nicolau Neto</li>
+        <li><strong>Matrícula:</strong> 27102009</li>
+        <li><strong>Disciplina:</strong> Banco de Dados (MySQL)</li>
+      </ul>
+    </section>
+
+    <section id="ambiente">
+      <h2>Ambiente MySQL</h2>
+      <p>MySQL executado no <strong>laboratório da universidade</strong> (conexão remota via MySQL Workbench).</p>
+      <p><em>Credenciais e senhas não são expostas neste site.</em></p>
+    </section>
+
+    <section id="schema">
+      <h2>Schema</h2>
+      <p><strong>Nome:</strong> <code>lab_27102009</code></p>
+      <p><strong>Tabelas:</strong></p>
+      <ul>
+        <li><code>pacientes</code> — id, nome, cpf, data_nasc</li>
+        <li><code>consultas</code> — id, paciente_id, data_consulta, especialidade</li>
+        <li><code>prontuarios</code> — id, consulta_id, observacao</li>
+        <li><code>auditoria</code> — id, tabela, operacao, registro_id, usuario, criado_em</li>
+      </ul>
+      <figure>
+        <figcaption>Schema no Workbench</figcaption>
+        <img src="assets/schema-workbench.png" alt="Schema lab_27102009 no MySQL Workbench"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/schema-workbench.png'}))">
+      </figure>
+    </section>
+
+    <section id="grupo-a">
+      <h2>Grupo A — Procedure <code>sp_contar_consultas</code></h2>
+      <p>Cursor em pacientes + cursor em consultas de 2025. <code>SIGNAL</code> para paciente inexistente.</p>
+      <pre><code>CREATE PROCEDURE sp_contar_consultas(IN p_paciente_id INT)
+BEGIN
+    -- cursor pacientes WHERE id = p_paciente_id
+    -- se não encontrar → SIGNAL SQLSTATE '45000' 'Paciente inexistente'
+    -- cursor consultas YEAR(data_consulta) = 2025
+    -- retorna paciente_id, nome, consultas_2025
+END;
+
+CALL sp_contar_consultas(1);
+-- CALL sp_contar_consultas(99999);  -- erro SIGNAL</code></pre>
+      <figure>
+        <figcaption>Teste CALL sp_contar_consultas(1)</figcaption>
+        <img src="assets/call-procedure.png" alt="Resultado do CALL da procedure"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/call-procedure.png'}))">
+      </figure>
+    </section>
+
+    <section id="grupo-b">
+      <h2>Grupo B — Índice composto + EXPLAIN</h2>
+      <pre><code>EXPLAIN
+SELECT id, especialidade
+FROM consultas
+WHERE paciente_id = 1
+  AND data_consulta >= '2025-01-01';
+
+CREATE INDEX idx_consultas_paciente_data
+ON consultas (paciente_id, data_consulta);
+
+EXPLAIN
+SELECT id, especialidade
+FROM consultas
+WHERE paciente_id = 1
+  AND data_consulta >= '2025-01-01';</code></pre>
+      <figure>
+        <figcaption>EXPLAIN antes do índice (key NULL)</figcaption>
+        <img src="assets/explain-antes.png" alt="EXPLAIN antes do índice"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/explain-antes.png'}))">
+      </figure>
+      <figure>
+        <figcaption>EXPLAIN depois do índice (key = idx_consultas_paciente_data)</figcaption>
+        <img src="assets/explain-depois.png" alt="EXPLAIN depois do índice"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/explain-depois.png'}))">
+      </figure>
+    </section>
+
+    <section id="reflexao">
+      <h2>Reflexão</h2>
+      <p>
+        Antes de criar o índice composto, o EXPLAIN mostrava varredura completa na tabela
+        <code>consultas</code> com a coluna <code>key</code> vazia (NULL). Após o
+        <code>CREATE INDEX idx_consultas_paciente_data ON consultas (paciente_id, data_consulta)</code>,
+        o segundo EXPLAIN passou a exibir <code>key = idx_consultas_paciente_data</code>, confirmando
+        que o otimizador usou o índice. A ordem das colunas no índice segue a ordem dos filtros no
+        <code>WHERE</code> (<code>paciente_id</code> e <code>data_consulta</code>), o que permite
+        localizar rapidamente as consultas de um paciente a partir de uma data.
+      </p>
+    </section>
+  </main>
+
+  <footer>Atividade MediCore · lab_27102009 · 2026</footer>
+</body>
+</html>

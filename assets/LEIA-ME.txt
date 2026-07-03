@@ -1,0 +1,12 @@
+Coloque aqui os screenshots do Workbench com estes nomes:
+
+  schema-workbench.png   — schema lab_27102009 + 4 tabelas
+  call-procedure.png     — CALL sp_contar_consultas(1)
+  explain-antes.png      — EXPLAIN antes do índice (key NULL)
+  explain-depois.png     — EXPLAIN depois (key = idx_consultas_paciente_data)
+
+Opcional:
+  procedure-signal-erro.png — CALL sp_contar_consultas(99999)
+  vercel-members.png        — só para anexo no Classroom (não precisa no site)
+
+Depois de salvar os PNGs, faça o deploy na Vercel.
