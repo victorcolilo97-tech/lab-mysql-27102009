@@ -1,17 +1,18 @@
 ENTREGA GOOGLE CLASSROOM — Atividade Vercel MediCore
 ======================================================
 
-COPIE E COLE NO COMENTÁRIO/ENTREGA (preencha URL e GitHub após deploy):
+COPIE E COLE NO COMENTÁRIO/ENTREGA (preencha URL Vercel e GitHub após deploy):
 
 Matrícula: 27102009
 Nome: Victor Nicolau Neto
 URL Vercel: https://SEU-PROJETO.vercel.app
 Repositório GitHub: https://github.com/SEUUSUARIO/lab-mysql-27102009
+Documento de evidências (screenshots): https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing
 Ambiente MySQL: Laboratório da universidade (MySQL Workbench, conexão remota)
 Schema: lab_27102009
 Objeto Grupo A escolhido: Procedure sp_contar_consultas
 Confirmação: Professor convidado no Vercel — sim
-Anexos: screenshots Workbench e EXPLAIN (se não estiverem todos no site)
+Anexos: documento Google Docs com todos os prints (também embutido no site Vercel)
 
 ---
 
@@ -19,7 +20,7 @@ RESUMO TÉCNICO:
 
 Schema lab_27102009 — 4 tabelas, FKs, 5 pacientes, 11 consultas
 Grupo A — sp_contar_consultas com cursor + SIGNAL para paciente inexistente
-Grupo B — idx_consultas_paciente_data + EXPLAIN antes/depois documentado no site
+Grupo B — idx_consultas_paciente_data + EXPLAIN antes/depois documentado
 
 Honestidade técnica:
 Confirmei uso do índice pela coluna key no EXPLAIN após CREATE INDEX.

@@ -1,12 +1,8 @@
-Coloque aqui os screenshots do Workbench com estes nomes:
+As screenshots desta atividade estão no Google Docs:
 
-  schema-workbench.png   — schema lab_27102009 + 4 tabelas
-  call-procedure.png     — CALL sp_contar_consultas(1)
-  explain-antes.png      — EXPLAIN antes do índice (key NULL)
-  explain-depois.png     — EXPLAIN depois (key = idx_consultas_paciente_data)
+https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing
 
-Opcional:
-  procedure-signal-erro.png — CALL sp_contar_consultas(99999)
-  vercel-members.png        — só para anexo no Classroom (não precisa no site)
+O site index.html já aponta e embute esse documento na seção "Evidências".
 
-Depois de salvar os PNGs, faça o deploy na Vercel.
+Para o professor ver o embed na Vercel, o documento precisa estar com
+compartilhamento: "Qualquer pessoa com o link" → Leitor.

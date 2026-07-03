@@ -62,6 +62,33 @@
       border: 2px dashed var(--border);
       border-radius: 8px;
     }
+    .evidencias-banner {
+      background: #1e3a5f;
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .evidencias-banner p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .doc-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.65rem 1.25rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .doc-link:hover { background: #2563eb; }
+    .doc-embed {
+      width: 100%;
+      height: 600px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 1rem;
+      background: #fff;
+    }
     footer {
       text-align: center;
       padding: 2rem;
@@ -77,6 +104,22 @@
   </header>
 
   <main>
+    <section class="evidencias-banner" id="evidencias">
+      <h2 style="margin-top:0">Evidências (screenshots)</h2>
+      <p>
+        Prints do Workbench, <code>CALL</code> da procedure, EXPLAIN antes/depois do índice
+        e demais capturas estão no documento abaixo.
+      </p>
+      <a class="doc-link" href="https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing" target="_blank" rel="noopener">
+        Abrir documento de evidências (Google Docs)
+      </a>
+      <iframe
+        class="doc-embed"
+        src="https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/preview"
+        title="Evidências MediCore — screenshots"
+        allowfullscreen>
+      </iframe>
+    </section>
     <section id="identificacao">
       <h2>Identificação</h2>
       <ul>
@@ -103,9 +146,7 @@
         <li><code>auditoria</code> — id, tabela, operacao, registro_id, usuario, criado_em</li>
       </ul>
       <figure>
-        <figcaption>Schema no Workbench</figcaption>
-        <img src="assets/schema-workbench.png" alt="Schema lab_27102009 no MySQL Workbench"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/schema-workbench.png'}))">
+        <figcaption>Schema no Workbench — ver <a href="https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing" target="_blank" rel="noopener">documento de evidências</a></figcaption>
       </figure>
     </section>
 
@@ -123,9 +164,7 @@ END;
 CALL sp_contar_consultas(1);
 -- CALL sp_contar_consultas(99999);  -- erro SIGNAL</code></pre>
       <figure>
-        <figcaption>Teste CALL sp_contar_consultas(1)</figcaption>
-        <img src="assets/call-procedure.png" alt="Resultado do CALL da procedure"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/call-procedure.png'}))">
+        <figcaption>Teste CALL sp_contar_consultas(1) — ver <a href="https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing" target="_blank" rel="noopener">documento de evidências</a></figcaption>
       </figure>
     </section>
 
@@ -146,14 +185,7 @@ FROM consultas
 WHERE paciente_id = 1
   AND data_consulta >= '2025-01-01';</code></pre>
       <figure>
-        <figcaption>EXPLAIN antes do índice (key NULL)</figcaption>
-        <img src="assets/explain-antes.png" alt="EXPLAIN antes do índice"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/explain-antes.png'}))">
-      </figure>
-      <figure>
-        <figcaption>EXPLAIN depois do índice (key = idx_consultas_paciente_data)</figcaption>
-        <img src="assets/explain-depois.png" alt="EXPLAIN depois do índice"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Adicione assets/explain-depois.png'}))">
+        <figcaption>EXPLAIN antes e depois do índice — ver <a href="https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing" target="_blank" rel="noopener">documento de evidências</a></figcaption>
       </figure>
     </section>
 
