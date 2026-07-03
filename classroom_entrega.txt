@@ -6,7 +6,7 @@ COPIE E COLE NO COMENTÁRIO/ENTREGA (preencha URL Vercel e GitHub após deploy):
 Matrícula: 27102009
 Nome: Victor Nicolau Neto
 URL Vercel: https://lab-mysql-27102009.vercel.app
-Repositório GitHub: https://github.com/SEUUSUARIO/lab-mysql-27102009
+Repositório GitHub: https://github.com/victorcolilo97-tech/lab-mysql-27102009
 Documento de evidências (screenshots): https://docs.google.com/document/d/1rle6IC02o9QLHFuClb_DLeaxnLKBvcMRd28Xdz-LaHw/edit?usp=sharing
 Ambiente MySQL: Laboratório da universidade (MySQL Workbench, conexão remota)
 Schema: lab_27102009
